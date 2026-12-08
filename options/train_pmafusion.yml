@@ -1,0 +1,159 @@
+# PMAFusion training configuration:
+#   - Smooth Sigmoid Gating for low-light alpha overrides
+#   - Unified Spatial Gaussian Blur in forward_single and _fuse_frame
+#   - Frame-wise Spatial TV Constraint (l_alpha_tv)
+#   - Metric-aligned Temporal Difference Loss (l_phys_temp_exact)
+#   - HASOP-Prox Online Evolution
+
+name: PMAFusion
+model_type: PMAFusionModel
+is_streaming: true
+scale: 8
+num_gpu: 1
+manual_seed: 42
+device: cuda:0
+
+# --- Dataset Configuration ---
+datasets:
+  train:
+    name: UserTrain
+    type: StreamingVideoDataset
+    dataroot_ir: data/train/infrared
+    dataroot_vis: data/train/visible
+    clip_len: 4
+    crop_size: [256, 320]
+    io_backend:
+      type: disk
+    num_frame_per_video: -1
+    use_flip: false
+    use_rot: false
+
+  val:
+    name: UserVal
+    type: StreamingVideoDataset
+    dataroot_ir: data/val/infrared
+    dataroot_vis: data/val/visible
+    clip_len: 4
+    crop_size: [256, 320]
+    io_backend:
+      type: disk
+    num_frame_per_video: -1
+
+# --- Network Architecture ---
+network:
+  type: PMAFusionNet
+  in_channels: 1
+  feat_channels: 64
+  mem_channels: 64
+  out_channels: 1
+  n_ir_tokens: 12
+  n_vis_tokens: 16
+  n_res_blocks: 4
+  n_heads: 4
+  vis_token_downsample: 4
+  lambda_min_ir: 0.80
+  lambda_max_ir: 0.98
+  lambda_min_vis: 0.20
+  lambda_max_vis: 0.75
+  residual_kappa: 0.05
+  highpass_kernel_size: 5
+  use_highpass_residual: true
+  use_reliability_alpha_prior: true
+  memory_detach: true
+  # Backward-compatible key: enables dataset-agnostic local consistency calibration.
+  use_alpha_blur: true
+
+# --- Training Configuration ---
+train:
+  total_iter: 1000000
+  warmup_iter: 1000
+
+  # Stability mechanisms
+  grad_clip_norm: 1.0
+  model_ema_decay: 0.995
+
+  # --- Optimized unsupervised objective (with frame-wise TV and metric-aligned consistency) ---
+  loss:
+    lambda_content: 1.0
+    lambda_phys_temp: 0.6        # Includes 0.5 * l_phys_temp_exact internally
+    lambda_memory: 0.2
+    lambda_alpha_rel: 0.5
+    lambda_lf_res: 0.8
+    lambda_ssim: 1.0
+    lambda_grad: 1.0
+    lambda_alpha_tv: 1.0         # Frame-wise spatial TV weight
+    lambda_alpha_ts: 5.0         # Temporal smoothness weight (essential for lowering J_alpha)
+    beta_contrast: 0.5
+    beta_saliency: 0.5
+
+  # --- Orthogonal-Proximal Online Evolution (HASOP-Prox) ---
+  optim:
+    type: OrthogonalProximalHASOP
+    lr_online: !!float 2e-4
+    enable_online_adaptation: true
+    online_freeze_encoders: false      # Encoders also update (from scratch pretraining)
+    online_update_fusion_only: false
+    allow_encoder_last_block_online: true
+    encoder_online_lr_scale: 0.05
+    # proximal anchoring coefficients
+    prox_mu_memory: !!float 2e-4
+    prox_mu_decay: !!float 2e-4
+    prox_mu_alpha: !!float 2e-3
+    prox_mu_residual: !!float 2e-3
+    # history subspace
+    k_min: 2
+    k_max: 16
+    subspace_refresh_interval: 3
+    tau_eta_high: 0.3
+    tau_eta_low: 0.1
+    tau_mem: 0.8
+    tau_loss: 0.5
+    tau_q: 0.5
+    history_ema_alpha: 0.995
+    warmup_steps: 20
+    drift_ema_alpha: 0.95
+    loss_ema_alpha: 0.98
+
+  scheduler:
+    type: CosineAnnealingLR
+    T_max: 100000
+    eta_min: !!float 1e-6
+
+# --- DataLoader ---
+dataloader:
+  train:
+    batch_size: 1
+    num_workers: 4
+    shuffle: false
+    pin_memory: true
+    drop_last: false
+  val:
+    batch_size: 1
+    num_workers: 2
+    shuffle: false
+    pin_memory: true
+
+# --- Validation ---
+val:
+  val_freq: 2000
+  vis_freq: 2000
+  vis_n_samples: 3
+  update_memory_in_eval: true
+  reset_memory_per_video: true
+
+# --- Logging ---
+logger:
+  print_freq: 100
+  save_checkpoint_freq: 2000
+  use_tb_logger: false
+
+# --- Path ---
+path:
+  pretrain_network: ~
+  strict_load: true
+  resume_state: ~
+  experiments_root: experiments/PMAFusion
+  models: experiments/PMAFusion/models
+  training_states: experiments/PMAFusion/training_states
+  log: experiments/PMAFusion/log
+  visualization: experiments/PMAFusion/visualization
