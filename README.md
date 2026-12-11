@@ -30,9 +30,47 @@
 
 ## Predictive memory
 
-[![Five-frame preview of the read, fuse and write cycle. Click to open the interactive viewer.](assets/readme/memory-cycle.webp)](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t)
+![Five consecutive frames show how PMAFusion reads its infrared and visible memory, fuses the current pair, and updates the memory for the next frame.](assets/readme/memory-cycle.webp)
 
-**[Open interactive viewer ↗](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t)** &nbsp;·&nbsp; [T−2](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t-minus-2) · [T−1](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t-minus-1) · [T](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t) · [T+1](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t-plus-1) · [T+2](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t-plus-2)
+<details>
+<summary><strong>Inspect individual frames · T−2 to T+2</strong></summary>
+
+<details name="pma-memory-frame">
+<summary>Frame T−2</summary>
+
+<img src="assets/readme/memory-t-minus-2.webp" width="100%" alt="Read the memory through T−3, fuse the infrared and visible crops at T−2, and update the memory for T−1.">
+
+</details>
+
+<details name="pma-memory-frame">
+<summary>Frame T−1</summary>
+
+<img src="assets/readme/memory-t-minus-1.webp" width="100%" alt="Read the memory through T−2, fuse the infrared and visible crops at T−1, and update the memory for T.">
+
+</details>
+
+<details name="pma-memory-frame" open>
+<summary>Frame T</summary>
+
+<img src="assets/readme/memory-t.webp" width="100%" alt="Read the memory through T−1, fuse the infrared and visible crops at T, and update the memory for T+1.">
+
+</details>
+
+<details name="pma-memory-frame">
+<summary>Frame T+1</summary>
+
+<img src="assets/readme/memory-t-plus-1.webp" width="100%" alt="Read the memory through T, fuse the infrared and visible crops at T+1, and update the memory for T+2.">
+
+</details>
+
+<details name="pma-memory-frame">
+<summary>Frame T+2</summary>
+
+<img src="assets/readme/memory-t-plus-2.webp" width="100%" alt="Read the memory through T+1, fuse the infrared and visible crops at T+2, and update the memory for T+3.">
+
+</details>
+
+</details>
 
 ![PMAFusion efficiency: 0.755 M parameters, 455.620 G FLOPs per frame and 37.933 FPS.](assets/readme/efficiency.webp)
 
