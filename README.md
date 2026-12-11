@@ -24,50 +24,15 @@
 
 [![Earlier and current fused frames above four synchronized crops of the hand over the shopping cart.](assets/readme/comparison.webp)](assets/video/photo-0304-02.mp4)
 
-[▶ Play the 10-second video](assets/video/photo-0304-02.mp4)
+[▶ Play the 10-second video](assets/video/photo-0304-02.mp4) · [Download the offline demo (ZIP)](assets/readme/interactive-demo.zip?raw=1)
 
 <a name="how-predictive-memory-works"></a>
 
 ## Predictive memory
 
-**Click a frame below** to see which memory state PMAFusion reads, how it fuses the current infrared–visible pair, and which state it writes for the next frame.
+[![Five-frame preview of the read, fuse and write cycle. Click to open the interactive viewer.](assets/readme/memory-cycle.webp)](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t)
 
-<details name="predictive-memory-frames">
-<summary><strong>Frame T−2</strong></summary>
-
-<img src="assets/readme/memory-t-minus-2.webp" width="100%" alt="Read the memory through T−3, fuse the infrared and visible crops at T−2, and update the memory for T−1.">
-
-</details>
-
-<details name="predictive-memory-frames">
-<summary><strong>Frame T−1</strong></summary>
-
-<img src="assets/readme/memory-t-minus-1.webp" width="100%" alt="Read the memory through T−2, fuse the infrared and visible crops at T−1, and update the memory for T.">
-
-</details>
-
-<details name="predictive-memory-frames" open>
-<summary><strong>Frame T</strong></summary>
-
-<img src="assets/readme/memory-t.webp" width="100%" alt="Read the memory through T−1, fuse the infrared and visible crops at T, and update the memory for T+1.">
-
-</details>
-
-<details name="predictive-memory-frames">
-<summary><strong>Frame T+1</strong></summary>
-
-<img src="assets/readme/memory-t-plus-1.webp" width="100%" alt="Read the memory through T, fuse the infrared and visible crops at T+1, and update the memory for T+2.">
-
-</details>
-
-<details name="predictive-memory-frames">
-<summary><strong>Frame T+2</strong></summary>
-
-<img src="assets/readme/memory-t-plus-2.webp" width="100%" alt="Read the memory through T+1, fuse the infrared and visible crops at T+2, and update the memory for T+3.">
-
-</details>
-
-[Download the interactive demo (ZIP)](assets/readme/interactive-demo.zip?raw=1) and open `PMAFusion.html` to step through the frames with the player controls.
+**[Open interactive viewer ↗](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t)** &nbsp;·&nbsp; [T−2](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t-minus-2) · [T−1](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t-minus-1) · [T](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t) · [T+1](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t-plus-1) · [T+2](https://raw.githack.com/Lihyua/PMAFusion/main/assets/readme/predictive-memory.html#t-plus-2)
 
 ![PMAFusion efficiency: 0.755 M parameters, 455.620 G FLOPs per frame and 37.933 FPS.](assets/readme/efficiency.webp)
 
