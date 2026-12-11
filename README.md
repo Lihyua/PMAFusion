@@ -30,11 +30,44 @@
 
 ## Predictive memory
 
-![At T, read 12 infrared and 16 visible slots from earlier frames and fuse the current pair. A small prediction error retains more history. A large error writes more of the current feature.](assets/readme/memory-t.webp)
+**Click a frame below** to see which memory state PMAFusion reads, how it fuses the current infrared–visible pair, and which state it writes for the next frame.
 
-View a frame · [T−2](assets/readme/memory-t-minus-2.webp) · [T−1](assets/readme/memory-t-minus-1.webp) · [T](assets/readme/memory-t.webp) · [T+1](assets/readme/memory-t-plus-1.webp) · [T+2](assets/readme/memory-t-plus-2.webp)
+<details name="predictive-memory-frames">
+<summary><strong>Frame T−2</strong></summary>
 
-[Download the interactive demo (ZIP)](assets/readme/interactive-demo.zip?raw=1) and open `PMAFusion.html` to step through all five frames in place.
+<img src="assets/readme/memory-t-minus-2.webp" width="100%" alt="Read the memory through T−3, fuse the infrared and visible crops at T−2, and update the memory for T−1.">
+
+</details>
+
+<details name="predictive-memory-frames">
+<summary><strong>Frame T−1</strong></summary>
+
+<img src="assets/readme/memory-t-minus-1.webp" width="100%" alt="Read the memory through T−2, fuse the infrared and visible crops at T−1, and update the memory for T.">
+
+</details>
+
+<details name="predictive-memory-frames" open>
+<summary><strong>Frame T</strong></summary>
+
+<img src="assets/readme/memory-t.webp" width="100%" alt="Read the memory through T−1, fuse the infrared and visible crops at T, and update the memory for T+1.">
+
+</details>
+
+<details name="predictive-memory-frames">
+<summary><strong>Frame T+1</strong></summary>
+
+<img src="assets/readme/memory-t-plus-1.webp" width="100%" alt="Read the memory through T, fuse the infrared and visible crops at T+1, and update the memory for T+2.">
+
+</details>
+
+<details name="predictive-memory-frames">
+<summary><strong>Frame T+2</strong></summary>
+
+<img src="assets/readme/memory-t-plus-2.webp" width="100%" alt="Read the memory through T+1, fuse the infrared and visible crops at T+2, and update the memory for T+3.">
+
+</details>
+
+[Download the interactive demo (ZIP)](assets/readme/interactive-demo.zip?raw=1) and open `PMAFusion.html` to step through the frames with the player controls.
 
 ![PMAFusion efficiency: 0.755 M parameters, 455.620 G FLOPs per frame and 37.933 FPS.](assets/readme/efficiency.webp)
 
