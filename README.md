@@ -1,81 +1,70 @@
+<p align="center"><strong>Published at AAAI 2027</strong></p>
+
 <h1 align="center">PMAFusion</h1>
 
 <p align="center"><strong>Causal Bounded-State Infrared–Visible Video Fusion via Modality-Asymmetric Predictive Memory</strong></p>
 
 <p align="center">
-  <strong>Xilai Li</strong><sup>∗</sup> · <strong>Haoyu Li</strong><sup>∗</sup> · Chusheng Fang · Yang Liu · Tao Ye · <strong>Xiaosong Li</strong><sup>†</sup><br>
-  <sub>∗ Equal contribution &nbsp; · &nbsp; † Corresponding author</sub>
+  Xilai Li<sup>*</sup> · Haoyu Li<sup>*</sup> · Chusheng Fang · Yang Liu · Tao Ye · Xiaosong Li<sup>†</sup><br>
+  <sub>* Equal contribution &nbsp; · &nbsp; † Corresponding author</sub>
 </p>
 
 <p align="center">
-  <a href="#video-comparison">Video</a> ·
-  <a href="#how-predictive-memory-works">Predictive memory</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#paper-figures">Paper figures</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#training">Training</a> ·
-  <a href="weights/pmafusion.pth">Download weights</a>
+  <a href="#video-comparison">Video</a> &nbsp;·&nbsp;
+  <a href="#predictive-memory">Predictive memory</a> &nbsp;·&nbsp;
+  <a href="#qualitative-results">Results</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="weights/pmafusion.pth">Weights</a> &nbsp;·&nbsp;
+  <a href="#training">Training</a>
 </p>
 
 ## Video comparison
 
-<a href="assets/video/photo-0304-02.mp4"><img src="assets/video/preview.gif" width="100%" alt="VTMOT sequence photo-0304-02. Infrared and visible input crops, past and current PMAFusion outputs, and the same region from four fusion methods."></a>
+**Hand motion at the checkout** · VTMOT · `photo-0304-02` · HASOP-Prox
 
-[▶ Play the 10-second video](assets/video/photo-0304-02.mp4) · VTMOT · `photo-0304-02`
+[![Earlier and current fused frames above four synchronized crops of the hand over the shopping cart.](assets/readme/comparison.webp)](assets/video/photo-0304-02.mp4)
 
-The outlined region is shown for both inputs and all four fusion methods. PMAFusion uses HASOP-Prox for this sequence.
+[▶ Play the 10-second video](assets/video/photo-0304-02.mp4)
 
-## How predictive memory works
+<a name="how-predictive-memory-works"></a>
 
-![Read, fuse and write across consecutive frames. The model reads 12 infrared and 16 visible memory slots from earlier frames, fuses the current pair, then writes more of a new feature when its prediction error is large.](assets/gallery/memory-cycle.webp)
+## Predictive memory
+
+![At T, read 12 infrared and 16 visible slots from earlier frames and fuse the current pair. A small prediction error retains more history. A large error writes more of the current feature.](assets/readme/memory-t.webp)
+
+View a frame · [T−2](assets/readme/memory-t-minus-2.webp) · [T−1](assets/readme/memory-t-minus-1.webp) · [T](assets/readme/memory-t.webp) · [T+1](assets/readme/memory-t-plus-1.webp) · [T+2](assets/readme/memory-t-plus-2.webp)
+
+[Download the interactive demo (ZIP)](assets/readme/interactive-demo.zip?raw=1) and open `PMAFusion.html` to step through all five frames in place.
+
+![PMAFusion efficiency: 0.755 M parameters, 455.620 G FLOPs per frame and 37.933 FPS.](assets/readme/efficiency.webp)
+
+<sub>Paper, Table 3 · 640 × 480 · streaming inference with fixed parameters.</sub>
+
+<a name="architecture"></a>
 
 <details>
-<summary><strong>Inference cost at 640 × 480</strong></summary>
+<summary><strong>Architecture and graphical abstract</strong></summary>
 
-**0.755 M** parameters · **455.620 G** FLOPs per frame · **37.933 FPS** with fixed parameters.
+[![Source-convex fusion head and optional HASOP-Prox online adaptation.](assets/gallery/architecture.webp)](assets/figures/architecture.pdf)
 
-</details>
-
-## Architecture
-
-<a href="assets/figures/architecture.pdf"><img src="assets/gallery/architecture.webp" width="100%" alt="PMAFusion architecture showing the two memory banks, discrepancy-controlled state updates, the fusion head and optional online adaptation."></a>
-
-<details>
-<summary><strong>Architecture components</strong></summary>
-
-| Component | Role |
-| --- | --- |
-| P-MAM | Maintains 12 pooled infrared thermal tokens and 16 high-gradient visible tokens. Prediction error determines how much of each stored feature to retain. |
-| Source-convex fusion head | Gates historical context where the scene changes and blends the current infrared and visible inputs. |
-| HASOP-Prox | Optionally adapts parameters online using a gradient subspace, triggered projection and proximal anchoring. |
+[![Graphical abstract of streaming fusion with bounded memory.](assets/gallery/graphical-abstract.webp)](assets/figures/graphical-abstract.pdf)
 
 </details>
 
 <a name="paper-figures"></a>
 
-## Overview & Visual Comparison
+## Qualitative results
 
-<table>
-  <thead>
-    <tr><th width="46%" align="center">Graphical abstract</th><th width="54%" align="center">Qualitative comparison</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td width="46%" valign="top" align="center">
-        <a href="assets/figures/graphical-abstract.pdf"><img src="assets/gallery/graphical-abstract.webp" width="100%" alt="Graphical abstract showing the predictive memory, fusion head and optional adaptation."></a><br>
-        <a href="assets/figures/graphical-abstract.pdf">Open original PDF</a>
-      </td>
-      <td width="54%" valign="top">
-        <a href="assets/figures/fusion-results.pdf"><img src="assets/gallery/fusion-results.webp" width="100%" alt="HDO comparison of pedestrians in low light."></a><br>
-        <sub><strong>HDO</strong> · Pedestrians in low light</sub><br>
-        <a href="assets/figures/fusion-results-vtmot.pdf"><img src="assets/gallery/fusion-results-vtmot.webp" width="100%" alt="VTMOT comparison in a crowded indoor scene."></a><br>
-        <sub><strong>VTMOT</strong> · Crowded indoor scene</sub><br>
-        <a href="assets/figures/fusion-results-m3svd.pdf"><img src="assets/gallery/fusion-results-m3svd.webp" width="100%" alt="M3SVD comparison of a nighttime street scene."></a><br>
-        <sub><strong>M3SVD</strong> · Nighttime street scene</sub>
-      </td>
-    </tr>
-  </tbody>
-</table>
+[![HDO · Pedestrians in low light.](assets/gallery/fusion-results.webp)](assets/figures/fusion-results.pdf)
+
+<details>
+<summary><strong>View VTMOT and M3SVD comparisons</strong></summary>
+
+[![VTMOT · Crowded indoor scene.](assets/gallery/fusion-results-vtmot.webp)](assets/figures/fusion-results-vtmot.pdf)
+
+[![M3SVD · Nighttime street scene.](assets/gallery/fusion-results-m3svd.webp)](assets/figures/fusion-results-m3svd.pdf)
+
+</details>
 
 ## Quick start
 
