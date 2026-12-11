@@ -22,55 +22,13 @@
 
 **Hand motion at the checkout** · VTMOT · `photo-0304-02` · HASOP-Prox
 
-[![Earlier and current fused frames above four synchronized crops of the hand over the shopping cart.](assets/readme/comparison.webp)](assets/video/photo-0304-02.mp4)
-
-[▶ Play the 10-second video](assets/video/photo-0304-02.mp4) · [Download the offline demo (ZIP)](assets/readme/interactive-demo.zip?raw=1)
+![Earlier and current fused frames above four synchronized crops of the hand over the shopping cart.](assets/readme/comparison.webp)
 
 <a name="how-predictive-memory-works"></a>
 
 ## Predictive memory
 
-![Five consecutive frames show how PMAFusion reads its infrared and visible memory, fuses the current pair, and updates the memory for the next frame.](assets/readme/memory-cycle.webp)
-
-<details>
-<summary><strong>Inspect individual frames · T−2 to T+2</strong></summary>
-
-<details name="pma-memory-frame">
-<summary>Frame T−2</summary>
-
-<img src="assets/readme/memory-t-minus-2.webp" width="100%" alt="Read the memory through T−3, fuse the infrared and visible crops at T−2, and update the memory for T−1.">
-
-</details>
-
-<details name="pma-memory-frame">
-<summary>Frame T−1</summary>
-
-<img src="assets/readme/memory-t-minus-1.webp" width="100%" alt="Read the memory through T−2, fuse the infrared and visible crops at T−1, and update the memory for T.">
-
-</details>
-
-<details name="pma-memory-frame" open>
-<summary>Frame T</summary>
-
-<img src="assets/readme/memory-t.webp" width="100%" alt="Read the memory through T−1, fuse the infrared and visible crops at T, and update the memory for T+1.">
-
-</details>
-
-<details name="pma-memory-frame">
-<summary>Frame T+1</summary>
-
-<img src="assets/readme/memory-t-plus-1.webp" width="100%" alt="Read the memory through T, fuse the infrared and visible crops at T+1, and update the memory for T+2.">
-
-</details>
-
-<details name="pma-memory-frame">
-<summary>Frame T+2</summary>
-
-<img src="assets/readme/memory-t-plus-2.webp" width="100%" alt="Read the memory through T+1, fuse the infrared and visible crops at T+2, and update the memory for T+3.">
-
-</details>
-
-</details>
+![PMAFusion predictive memory from T−2 to T+2. The three panels show the prior state, the fused infrared and visible crops, and the memory update.](assets/readme/memory-cycle.webp)
 
 ![PMAFusion efficiency: 0.755 M parameters, 455.620 G FLOPs per frame and 37.933 FPS.](assets/readme/efficiency.webp)
 
